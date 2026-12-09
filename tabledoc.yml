@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: gbizinfo
-title: gBizINFO 法人活動情報
-description: |-
-  経済産業省 gBizINFO の法人活動情報です。法人番号ごとの基本情報（資本金・従業員数・設立年・業種）と、補助金・調達・財務・職場情報・表彰・届出と認定・特許の実績を収録しています。
+title:
+  ja: gBizINFO 法人活動情報
+  en: gBizINFO Corporate Activity Information
+description:
+  ja: |-
+    経済産業省 gBizINFO の法人活動情報です。法人番号ごとの基本情報（資本金・従業員数・設立年・業種）と、補助金・調達・財務・職場情報・表彰・届出と認定・特許の実績を収録しています。
 
-  出典：gBizINFO（経済産業省）。gBizINFO 利用規約に基づき出典を明記して再配布しています。最新性・正確性・完全性等が保証されたものではありません。
+    出典：gBizINFO（経済産業省）。gBizINFO 利用規約に基づき出典を明記して再配布しています。最新性・正確性・完全性等が保証されたものではありません。
+  en: |-
+    Corporate activity information from gBizINFO of the Ministry of Economy, Trade and Industry (METI). For each corporate number, it contains basic information (capital stock, number of employees, year of establishment, industry) and records of subsidies, procurement, finances, workplace information, commendations, notifications and certifications, and patents.
+
+    Source: gBizINFO (METI). Redistributed with attribution under the gBizINFO Terms of Use. The timeliness, accuracy, and completeness of the data are not guaranteed.
 image: cover.png
 topics:
   - 法人
@@ -47,4 +54,6 @@ spatial_coverage:
 update_frequency: monthly
 schemas:
   - name: corporate_activities
-    title: 法人の活動
+    title:
+      ja: 法人の活動
+      en: Corporate activities

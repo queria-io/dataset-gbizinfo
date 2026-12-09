@@ -1,15 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 特許・意匠・商標
-description: |-
-  gBizINFO の特許・意匠・商標の登録実績です。1 行が 1 件の登録です。
+title:
+  ja: 特許・意匠・商標
+  en: Patents, designs, and trademarks
+description:
+  ja: |-
+    gBizINFO の特許・意匠・商標の登録実績です。1 行が 1 件の登録です。
 
-  - 法人番号（legal_entity_number）で houjin_bangou と結合できます
+    - 法人番号（`legal_entity_number`）で houjin_bangou と結合できます
+  en: |-
+    Registration records of patents, designs, and trademarks from gBizINFO. Each row is one registration.
+
+    - Join to houjin_bangou by corporate number (`legal_entity_number`).
 sources:
   - info
 columns:
   - name: legal_entity_number
     title: 法人番号
-    description: 13桁。国税庁法人番号(houjin_bangou)と結合できる
+    description: 13 桁。国税庁法人番号（houjin_bangou）と結合できる
     entity: corporate_number
   - name: name
     title: 商号または名称

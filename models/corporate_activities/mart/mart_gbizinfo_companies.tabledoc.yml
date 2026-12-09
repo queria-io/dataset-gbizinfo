@@ -1,15 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 法人活動サマリ
-description: |-
-  gBizINFO の法人活動情報を 1 法人 1 行にまとめたものです。資本金・従業員数・設立年・業種に、補助金と調達の集計、最新の財務、職場の指標を加えています。
+title:
+  ja: 法人活動サマリ
+  en: Corporate activity summary
+description:
+  ja: |-
+    gBizINFO の法人活動情報を 1 法人 1 行に集約したテーブルです。資本金・従業員数・設立年・業種のほか、補助金と調達の集計、最新の財務、職場の指標を持ちます。
 
-  - 法人番号（legal_entity_number）で houjin_bangou と結合できます。所在地は houjin_bangou にあります
+    - 法人番号（`legal_entity_number`）で houjin_bangou と結合できます。所在地は houjin_bangou にあります
+  en: |-
+    gBizINFO corporate activity information, summarized into one row per corporation. Besides capital stock, number of employees, year of establishment, and industry, each row has totals of subsidies and procurement, the latest financial figures, and workplace indicators.
+
+    - Join to houjin_bangou by corporate number (`legal_entity_number`). The location of a corporation is in houjin_bangou.
 sources:
   - info
 columns:
   - name: legal_entity_number
     title: 法人番号
-    description: 13桁。国税庁法人番号(houjin_bangou)と結合できる
+    description: 13 桁。国税庁法人番号（houjin_bangou）と結合できる
     entity: corporate_number
   - name: name
     title: 商号または名称
@@ -29,7 +36,7 @@ columns:
   - name: representative_name
     title: 代表者名称
   - name: company_url
-    title: WebサイトURL
+    title: Web サイト URL
   - name: subsidy_count
     title: 補助金交付件数
   - name: subsidy_total_amount

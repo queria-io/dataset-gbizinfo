@@ -1,15 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 調達(受注)実績
-description: |-
-  gBizINFO の国の調達（受注）の実績です。1 行が 1 件の受注です。
+title:
+  ja: 調達(受注)実績
+  en: Government procurement award records
+description:
+  ja: |-
+    gBizINFO の国の調達（受注）の実績です。1 行が 1 件の受注です。
 
-  - 法人番号（legal_entity_number）で houjin_bangou と結合できます
+    - 法人番号（`legal_entity_number`）で houjin_bangou と結合できます
+  en: |-
+    Records of contracts awarded by the national government, from gBizINFO. Each row is one awarded contract.
+
+    - Join to houjin_bangou by corporate number (`legal_entity_number`).
 sources:
   - info
 columns:
   - name: legal_entity_number
     title: 法人番号
-    description: 13桁。国税庁法人番号(houjin_bangou)と結合できる
+    description: 13 桁。国税庁法人番号（houjin_bangou）と結合できる
     entity: corporate_number
   - name: name
     title: 商号または名称
