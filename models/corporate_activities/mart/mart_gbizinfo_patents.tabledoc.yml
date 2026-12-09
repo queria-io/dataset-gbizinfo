@@ -1,0 +1,40 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 特許・意匠・商標
+  en: Patents, designs, and trademarks
+description:
+  ja: |-
+    gBizINFO の特許・意匠・商標の登録実績です。1 行が 1 件の登録です。
+
+    - 法人番号（`legal_entity_number`）で houjin_bangou と結合できます
+  en: |-
+    Registration records of patents, designs, and trademarks from gBizINFO. Each row is one registration.
+
+    - Join to houjin_bangou by corporate number (`legal_entity_number`).
+sources:
+  - info
+columns:
+  - name: legal_entity_number
+    title: 法人番号
+    description: 13 桁。国税庁法人番号（houjin_bangou）と結合できる
+    entity: corporate_number
+  - name: name
+    title: 商号または名称
+  - name: rights_type
+    title: 権利種別
+    description: 特許 / 意匠 / 商標
+  - name: registration_number
+    title: 登録番号
+  - name: title
+    title: 発明の名称(等)
+    description: 発明の名称 / 意匠に係る物品 / 表示用商標
+  - name: classification
+    title: 分類名
+    description: 権利種別に応じた分類名(特許 FI 分類 / 意匠新分類 / 商標類)
+  - name: classification_code
+    title: 分類コード
+    description: 権利種別に応じた分類コード値
+  - name: document_url
+    title: 文献固定アドレス
+  - name: application_date
+    title: 出願年月日

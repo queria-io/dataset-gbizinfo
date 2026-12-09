@@ -1,0 +1,32 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 表彰実績
+  en: Commendation records
+description:
+  ja: |-
+    gBizINFO の表彰の実績です。1 行が 1 件の表彰です。
+
+    - 法人番号（`legal_entity_number`）で houjin_bangou と結合できます
+  en: |-
+    Commendation (award) records from gBizINFO. Each row is one commendation.
+
+    - Join to houjin_bangou by corporate number (`legal_entity_number`).
+sources:
+  - info
+columns:
+  - name: legal_entity_number
+    title: 法人番号
+    description: 13 桁。国税庁法人番号（houjin_bangou）と結合できる
+    entity: corporate_number
+  - name: name
+    title: 商号または名称
+  - name: title
+    title: 表彰名称
+  - name: target
+    title: 対象
+  - name: division
+    title: 部門
+  - name: issuer
+    title: 発行元
+  - name: certification_date
+    title: 証明日

@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: mart_gbizinfo_procurements
+    columns:
+      - name: legal_entity_number
+      - name: name
+      - name: title
+      - name: award_price
+      - name: org_name
+      - name: note
+      - name: order_date

@@ -1,0 +1,80 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 財務指標の推移
+  en: Financial indicators over time
+description:
+  ja: |-
+    gBizINFO の財務指標の推移です。1 行が 1 法人 × 回次で、直近 5 期までの売上高・経常利益・当期純利益・総資産・純資産を持ちます。
+
+    - 有価証券報告書などを提出する企業に限られ、非上場の中小企業はほとんど含みません
+    - 期末日は最新期だけが実値で、それ以前は推定値（`period_end_estimated`）です
+    - 銀行・保険・鉄道などは売上高が空で、営業収益などの列で収益を報告しています
+  en: |-
+    Financial indicators from gBizINFO over time. Each row is one corporation and one period number, with sales, ordinary income, net income, total assets, and net assets for up to the latest 5 fiscal periods.
+
+    - Only companies that file securities reports or similar documents are included. Unlisted small and medium-sized companies are almost entirely absent.
+    - The period end date is an actual value only for the latest period. Earlier periods have an estimate (`period_end_estimated`).
+    - Banks, insurers, railways, and similar companies have no sales value. They report revenue in columns such as operating revenue.
+topics:
+  - 財務
+  - 売上高
+  - 経常利益
+  - 総資産
+  - 時系列
+  - 法人
+sources:
+  - info
+columns:
+  - name: legal_entity_number
+    title: 法人番号
+    description: 13 桁。国税庁法人番号（houjin_bangou）と結合できる
+    entity: corporate_number
+  - name: name
+    title: 商号または名称
+  - name: period_number
+    title: 回次
+    description: 0 が最新で、数字が大きいほど過去。1 法人あたり 0〜4 の最大 5 期。5 期分の値がない法人もある
+  - name: period_end_estimated
+    title: 期末日（推定）
+    description: 期末日の推定値。最新期の期末日から回次の分だけ年をさかのぼった値
+  - name: latest_period_end
+    title: 最新期の期末日
+    description: 最新期の期末日。どの回次の行にも同じ値が入る
+  - name: latest_period_label
+    title: 最新期の表記
+    description: 「第20期（自 2025年４月１日 至 2026年３月31日）」のような原文。行の回次ではなく最新期を指す
+  - name: net_sales
+    title: 売上高
+    description: 売上高（円）。銀行・保険・鉄道などは空で、営業収益などの列で報告
+  - name: operating_revenue
+    title: 営業収益
+    description: 円。売上高の欄を使わない業種の収益
+  - name: operating_receipts
+    title: 営業収入
+    description: 円。売上高の欄を使わない業種の収益。利益ではなく収入を表す
+  - name: gross_operating_revenue
+    title: 営業総収入
+    description: 円。売上高の欄を使わない業種の収益
+  - name: ordinary_revenue
+    title: 経常収益
+    description: 円。主に金融業
+  - name: net_premiums_written
+    title: 正味収入保険料
+    description: 円。主に損害保険業
+  - name: ordinary_income
+    title: 経常利益
+    description: 円
+  - name: net_income
+    title: 当期純利益
+    description: 円
+  - name: total_assets
+    title: 総資産
+    description: 円
+  - name: net_assets
+    title: 純資産
+    description: 円
+  - name: capital_stock
+    title: 資本金
+    description: 円
+  - name: employee_number
+    title: 従業員数

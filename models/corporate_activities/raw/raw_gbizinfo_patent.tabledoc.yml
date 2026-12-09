@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 特許情報（Tokkyojoho）の全件 CSV を取得したままの形。1.2GB ほどあり、月次の全件ビルドでだけ取り直す。日次のビルドは前回のこのテーブルを使う
+hidden: true

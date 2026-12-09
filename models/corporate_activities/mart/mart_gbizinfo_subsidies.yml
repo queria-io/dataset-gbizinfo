@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: mart_gbizinfo_subsidies
+    columns:
+      - name: legal_entity_number
+      - name: name
+      - name: title
+      - name: amount
+      - name: target
+      - name: issuer
+      - name: certification_date

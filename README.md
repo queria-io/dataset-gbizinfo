@@ -1,6 +1,6 @@
 # gBizINFO
 
-経済産業省 [gBizINFO](https://info.gbiz.go.jp/) の法人活動情報を、SQL で検索・集計できるテーブルにしたデータセットです。法人番号ごとの基本情報（資本金・従業員数・設立年・業種）と、補助金・調達・財務・職場情報・表彰・届出と認定・特許の実績を収録しています。法人番号（`corporate_number`）で houjin_bangou・edinet・p_portal と結合できます。
+経済産業省 [gBizINFO](https://info.gbiz.go.jp/) の法人活動情報を、SQL で検索・集計できるテーブルにしたデータセットです。法人番号ごとの基本情報（資本金・従業員数・設立年・業種）と、補助金・調達・財務・職場情報・表彰・届出と認定・特許の実績を収録しています。法人番号（`legal_entity_number`）で houjin_bangou・edinet・p_portal と結合できます。
 
 ## 出典と利用条件
 
@@ -12,16 +12,16 @@
 
 | テーブル | 内容 |
 | --- | --- |
-| `main.mart_gbizinfo_company` | 1 法人 1 行の活動のまとめ（基本情報、補助金と調達の集計、最新の財務、職場の指標） |
-| `main.mart_gbizinfo_finance` | 財務指標の推移（法人 × 回次、1 法人あたり直近 5 期まで） |
-| `main.mart_gbizinfo_workplace` | 職場情報（1 法人 1 行、女性活躍と両立支援の公表項目） |
-| `main.mart_gbizinfo_subsidy` | 補助金の交付実績（1 件 1 行） |
-| `main.mart_gbizinfo_procurement` | 国の調達（受注）の実績（1 件 1 行） |
-| `main.mart_gbizinfo_commendation` | 表彰の実績（1 件 1 行） |
-| `main.mart_gbizinfo_certification` | 届出・認定の実績（1 件 1 行） |
-| `main.mart_gbizinfo_patent` | 特許・意匠・商標の登録実績（1 件 1 行） |
+| `corporate_activities.companies` | 1 法人 1 行の活動のまとめ（基本情報、補助金と調達の集計、最新の財務、職場の指標） |
+| `corporate_activities.finances` | 財務指標の推移（法人 × 回次、1 法人あたり直近 5 期まで） |
+| `corporate_activities.workplaces` | 職場情報（1 法人 1 行、女性活躍と両立支援の公表項目） |
+| `corporate_activities.subsidies` | 補助金の交付実績（1 件 1 行） |
+| `corporate_activities.procurements` | 国の調達（受注）の実績（1 件 1 行） |
+| `corporate_activities.commendations` | 表彰の実績（1 件 1 行） |
+| `corporate_activities.certifications` | 届出・認定の実績（1 件 1 行） |
+| `corporate_activities.patents` | 特許・意匠・商標の登録実績（1 件 1 行） |
 
-法人の名称と所在地は houjin_bangou にあります。所在地で絞るときは `corporate_number` で houjin_bangou と結合してください。
+法人の名称と所在地は houjin_bangou にあります。所在地で絞るときは `legal_entity_number` で houjin_bangou と結合してください。
 
 ## 使い方
 
@@ -29,9 +29,9 @@
 
 ```sql
 SELECT h.name, c.subsidy_count, c.subsidy_total_amount
-FROM gbizinfo.main.mart_gbizinfo_company AS c
-JOIN houjin_bangou.main.mart_houjin_bangou AS h USING (corporate_number)
-WHERE h.lg_code = '132128' AND c.subsidy_count > 0
+FROM gbizinfo.corporate_activities.companies AS c
+JOIN houjin_bangou.legal_entities.legal_entity_numbers AS h USING (legal_entity_number)
+WHERE h.local_government_code = '132128' AND c.subsidy_count > 0
 ORDER BY c.subsidy_total_amount DESC;
 ```
 
@@ -45,7 +45,7 @@ ORDER BY c.subsidy_total_amount DESC;
 
 ## 職場情報の埋まり方
 
-職場情報は女性活躍推進法・次世代育成支援対策推進法に基づく公表項目で、届け出るかどうかも、どの項目を埋めるかも法人が決めます。gBizINFO は 1 項目も届け出ていない法人も名称だけの行として返すため、`mart_gbizinfo_workplace` は値を 1 つ以上報告している法人に絞っています（149,483 法人のうち 33,049 法人、2026-08 時点）。
+職場情報は女性活躍推進法・次世代育成支援対策推進法に基づく公表項目で、届け出るかどうかも、どの項目を埋めるかも法人が決めます。gBizINFO は 1 項目も届け出ていない法人も名称だけの行として返すため、`workplaces` は値を 1 つ以上報告している法人に絞っています（149,483 法人のうち 33,049 法人、2026-08 時点）。
 
 絞ったあとも、項目ごとに報告している法人の数が大きく違います（収録 33,049 法人に対する割合、2026-08 時点）。
 
