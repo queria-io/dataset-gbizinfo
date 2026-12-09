@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: mart_gbizinfo_patents
+    columns:
+      - name: legal_entity_number
+      - name: name
+      - name: rights_type
+      - name: registration_number
+      - name: title
+      - name: classification
+      - name: classification_code
+      - name: document_url
+      - name: application_date

@@ -17,10 +17,13 @@ clean-targets:
 models:
   gbizinfo:
     +database: gbizinfo
-    main:
+    corporate_activities:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: view
+        +materialized: ephemeral
       mart:
         +materialized: table
+
+vars:
+  public_names: true

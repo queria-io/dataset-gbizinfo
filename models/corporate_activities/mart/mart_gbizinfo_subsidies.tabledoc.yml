@@ -1,0 +1,26 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 補助金交付実績
+description: |-
+  gBizINFO の補助金の交付実績です。1 行が 1 件の補助金です。
+
+  - 法人番号（legal_entity_number）で houjin_bangou と結合できます
+sources:
+  - info
+columns:
+  - name: legal_entity_number
+    title: 法人番号
+    description: 13桁。国税庁法人番号(houjin_bangou)と結合できる
+    entity: corporate_number
+  - name: name
+    title: 商号または名称
+  - name: title
+    title: 補助金名称
+  - name: amount
+    title: 金額
+    description: 円
+  - name: target
+    title: 対象
+  - name: issuer
+    title: 発行元
+  - name: certification_date
+    title: 証明日
