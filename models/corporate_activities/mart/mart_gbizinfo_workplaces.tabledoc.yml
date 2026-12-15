@@ -26,7 +26,7 @@ columns:
   - name: legal_entity_number
     title: 法人番号
     description: 13 桁。国税庁法人番号（houjin_bangou）と結合できる
-    entity: corporate_number
+    entity: legal_entity
   - name: name
     title: 商号または名称
   - name: avg_age
