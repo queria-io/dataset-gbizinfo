@@ -78,7 +78,21 @@ ALL_TYPES: list[TypeSpec] = [*FULL_ONLY_TYPES, *ACTIVITY_TYPES]
 FULL_ONLY_RAW_MODELS = [f"raw_gbizinfo_{spec.key}" for spec in FULL_ONLY_TYPES]
 
 
+class UnexpectedHTML(RuntimeError):
+    """CSV の代わりにセッション切れなどの HTML が返った。"""
+
+
 def _download_csv(client: httpx.Client, spec: TypeSpec, token: str, dest_dir: Path) -> Path:
+    try:
+        return _stream_csv(client, spec, token, dest_dir)
+    except UnexpectedHTML:
+        logger.warning("%s: HTML が返ったためセッションを取り直して一度だけ再取得します", spec.key)
+    client.cookies.clear()
+    client.get(DOWNLOAD_TOP).raise_for_status()
+    return _stream_csv(client, spec, token, dest_dir)
+
+
+def _stream_csv(client: httpx.Client, spec: TypeSpec, token: str, dest_dir: Path) -> Path:
     """1 種別の全件 CSV をストリーミングダウンロードしてローカルパスを返す。"""
     csv_path = dest_dir / f"{spec.downfile}.csv"
     logger.info("ダウンロード開始: %s (%s)", spec.key, spec.downfile)
@@ -96,9 +110,9 @@ def _download_csv(client: httpx.Client, spec: TypeSpec, token: str, dest_dir: Pa
     ) as resp:
         resp.raise_for_status()
         content_type = resp.headers.get("content-type", "")
-        if "text/html" in content_type:
+        if "text/html" in content_type.lower():
             # トークン不正やセッション切れの場合 200 でも HTML が返る
-            raise RuntimeError(
+            raise UnexpectedHTML(
                 f"{spec.key}: CSV ではなく HTML が返りました "
                 f"(トークン/セッションを確認: content-type={content_type})"
             )

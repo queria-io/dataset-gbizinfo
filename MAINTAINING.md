@@ -32,3 +32,7 @@ scripts/build.sh                    # ビルドして Queria に公開する
 `GBIZINFO_API_TOKEN` は gBizINFO の API 利用申請で発行されるアクセストークン
 (REST API と データダウンロードで共通)。
 
+
+## ダウンロードの検証
+
+`uv run --frozen python -m unittest discover -s tests` で、通信先をローカルのテスト応答に置き換えて取得処理を検証できます。セッションを取り直しても HTML が続く場合は、提供元のお知らせとトークンの有効性を確認してください。
