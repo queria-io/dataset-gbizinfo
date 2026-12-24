@@ -6,7 +6,7 @@ with subsidy_agg as (
     select
         legal_entity_number,
         count(*)      as subsidy_count,
-        sum(amount)   as subsidy_total_amount
+        sum(amount)::bigint as subsidy_total_amount
     from {{ ref('stg_gbizinfo_subsidy') }}
     group by legal_entity_number
 ),
@@ -15,7 +15,7 @@ procurement_agg as (
     select
         legal_entity_number,
         count(*)          as procurement_count,
-        sum(award_price)  as procurement_total_award
+        sum(award_price)::bigint as procurement_total_award
     from {{ ref('stg_gbizinfo_procurement') }}
     group by legal_entity_number
 ),
