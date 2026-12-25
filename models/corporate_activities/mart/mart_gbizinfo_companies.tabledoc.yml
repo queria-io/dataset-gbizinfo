@@ -15,59 +15,123 @@ sources:
   - info
 columns:
   - name: legal_entity_number
-    title: 法人番号
-    description: 13 桁。国税庁法人番号（houjin_bangou）と結合できる
+    title:
+      ja: 法人番号
+      en: Corporate number
+    description:
+      ja: 13 桁。国税庁法人番号（houjin_bangou）と結合できる
+      en: 13 digits. Can be joined with the National Tax Agency corporate numbers (houjin_bangou)
     entity: legal_entity
   - name: name
-    title: 商号または名称
+    title:
+      ja: 商号または名称
+      en: Trade name or name
   - name: capital_stock
-    title: 資本金
-    description: 円
+    title:
+      ja: 資本金
+      en: Share capital
+    description:
+      ja: 円
+      en: yen
   - name: employee_number
-    title: 従業員数
+    title:
+      ja: 従業員数
+      en: Number of employees
   - name: date_of_establishment
-    title: 設立年月日
+    title:
+      ja: 設立年月日
+      en: Date of establishment
   - name: founding_year
-    title: 創業年
+    title:
+      ja: 創業年
+      en: Founding year
   - name: business_summary
-    title: 事業概要
+    title:
+      ja: 事業概要
+      en: Business overview
   - name: business_items
-    title: 事業種目
+    title:
+      ja: 事業種目
+      en: Business items
   - name: representative_name
-    title: 代表者名称
+    title:
+      ja: 代表者名称
+      en: Representative name
   - name: company_url
-    title: Web サイト URL
+    title:
+      ja: Web サイト URL
+      en: Website URL
   - name: subsidy_count
-    title: 補助金交付件数
+    title:
+      ja: 補助金交付件数
+      en: Number of subsidies granted
   - name: subsidy_total_amount
-    title: 補助金交付総額
-    description: 円
+    title:
+      ja: 補助金交付総額
+      en: Total amount of subsidies granted
+    description:
+      ja: 円
+      en: yen
   - name: procurement_count
-    title: 調達(受注)件数
+    title:
+      ja: 調達(受注)件数
+      en: Number of procurements (orders received)
   - name: procurement_total_award
-    title: 調達(受注)落札総額
-    description: 円
+    title:
+      ja: 調達(受注)落札総額
+      en: Total awarded amount of procurements (orders received)
+    description:
+      ja: 円
+      en: yen
   - name: latest_fiscal_year
-    title: 最新事業年度
+    title:
+      ja: 最新事業年度
+      en: Latest fiscal year
   - name: latest_net_sales
-    title: 売上高(最新)
-    description: 円
+    title:
+      ja: 売上高(最新)
+      en: Net sales (latest)
+    description:
+      ja: 円
+      en: yen
   - name: latest_ordinary_income
-    title: 経常利益(最新)
-    description: 円
+    title:
+      ja: 経常利益(最新)
+      en: Ordinary income (latest)
+    description:
+      ja: 円
+      en: yen
   - name: latest_net_income
-    title: 当期純利益(最新)
-    description: 円
+    title:
+      ja: 当期純利益(最新)
+      en: Net income (latest)
+    description:
+      ja: 円
+      en: yen
   - name: latest_total_assets
-    title: 総資産額(最新)
-    description: 円
+    title:
+      ja: 総資産額(最新)
+      en: Total assets (latest)
+    description:
+      ja: 円
+      en: yen
   - name: latest_net_assets
-    title: 純資産額(最新)
-    description: 円
+    title:
+      ja: 純資産額(最新)
+      en: Net assets (latest)
+    description:
+      ja: 円
+      en: yen
   - name: avg_age
-    title: 従業員の平均年齢
+    title:
+      ja: 従業員の平均年齢
+      en: Average age of employees
   - name: avg_monthly_overtime
-    title: 月平均所定外労働時間
+    title:
+      ja: 月平均所定外労働時間
+      en: Average monthly non-scheduled working hours
   - name: female_ratio
-    title: 女性労働者の割合
+    title:
+      ja: 女性労働者の割合
+      en: Percentage of female workers
     description: ％

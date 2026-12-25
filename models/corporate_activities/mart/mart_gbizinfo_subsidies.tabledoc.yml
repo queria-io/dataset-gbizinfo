@@ -15,19 +15,37 @@ sources:
   - info
 columns:
   - name: legal_entity_number
-    title: 法人番号
-    description: 13 桁。国税庁法人番号（houjin_bangou）と結合できる
+    title:
+      ja: 法人番号
+      en: Corporate number
+    description:
+      ja: 13 桁。国税庁法人番号（houjin_bangou）と結合できる
+      en: 13 digits. Can be joined with the National Tax Agency corporate numbers (houjin_bangou)
     entity: legal_entity
   - name: name
-    title: 商号または名称
+    title:
+      ja: 商号または名称
+      en: Trade name or name
   - name: title
-    title: 補助金名称
+    title:
+      ja: 補助金名称
+      en: Subsidy name
   - name: amount
-    title: 金額
-    description: 円
+    title:
+      ja: 金額
+      en: Amount
+    description:
+      ja: 円
+      en: yen
   - name: target
-    title: 対象
+    title:
+      ja: 対象
+      en: Target
   - name: issuer
-    title: 発行元
+    title:
+      ja: 発行元
+      en: Issuer
   - name: certification_date
-    title: 証明日
+    title:
+      ja: 証明日
+      en: Certification date

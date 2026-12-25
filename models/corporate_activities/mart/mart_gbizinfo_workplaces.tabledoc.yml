@@ -24,60 +24,128 @@ sources:
   - info
 columns:
   - name: legal_entity_number
-    title: 法人番号
-    description: 13 桁。国税庁法人番号（houjin_bangou）と結合できる
+    title:
+      ja: 法人番号
+      en: Corporate number
+    description:
+      ja: 13 桁。国税庁法人番号（houjin_bangou）と結合できる
+      en: 13 digits. Can be joined with the National Tax Agency corporate numbers (houjin_bangou)
     entity: legal_entity
   - name: name
-    title: 商号または名称
+    title:
+      ja: 商号または名称
+      en: Trade name or name
   - name: avg_age
-    title: 従業員の平均年齢
-    description: 歳。報告した法人は 2,715 法人(2026-08 時点)
+    title:
+      ja: 従業員の平均年齢
+      en: Average age of employees
+    description:
+      ja: 歳。報告した法人は 2,715 法人(2026-08 時点)
+      en: Years of age. 2,715 corporations reported it (as of 2026-08)
   - name: avg_monthly_overtime
-    title: 月平均所定外労働時間
-    description: 時間。報告した法人は 2,700 法人(2026-08 時点)
+    title:
+      ja: 月平均所定外労働時間
+      en: Average monthly non-scheduled working hours
+    description:
+      ja: 時間。報告した法人は 2,700 法人(2026-08 時点)
+      en: Hours. 2,700 corporations reported it (as of 2026-08)
   - name: avg_service_years_scope
-    title: 平均継続勤務年数の対象区分
-    description: 継続勤務年数の対象の労働者区分（正社員・その他など）。法人間で比較するときは、この列で対象区分を統一する
+    title:
+      ja: 平均継続勤務年数の対象区分
+      en: Employee category covered by average years of service
+    description:
+      ja: 継続勤務年数の対象の労働者区分（正社員・その他など）。法人間で比較するときは、この列で対象区分を統一する
+      en: Worker category covered by the years of continuous service (正社員 (regular employees), その他 (other) etc.). When comparing corporations, align the covered category using this column
   - name: avg_service_years_male
-    title: 平均継続勤務年数（男性）
-    description: 年
+    title:
+      ja: 平均継続勤務年数（男性）
+      en: Average years of continuous service (male)
+    description:
+      ja: 年
+      en: Year
   - name: avg_service_years_female
-    title: 平均継続勤務年数（女性）
-    description: 年
+    title:
+      ja: 平均継続勤務年数（女性）
+      en: Average years of continuous service (female)
+    description:
+      ja: 年
+      en: Year
   - name: avg_service_years_regular
-    title: 正社員の平均継続勤務年数
-    description: 年。男女別の欄とは別に報告する項目で、報告した法人は 2,694 法人(2026-08 時点)
+    title:
+      ja: 正社員の平均継続勤務年数
+      en: Average years of continuous service of regular employees
+    description:
+      ja: 年。男女別の欄とは別に報告する項目で、報告した法人は 2,694 法人(2026-08 時点)
+      en: Years. An item reported separately from the fields by gender, reported by 2,694 corporations (as of 2026-08)
   - name: female_ratio_scope
-    title: 女性労働者比率の対象区分
-    description: 女性労働者の割合の対象の労働者区分（正社員・その他・基幹的な職種）
+    title:
+      ja: 女性労働者比率の対象区分
+      en: Employee category covered by percentage of female workers
+    description:
+      ja: 女性労働者の割合の対象の労働者区分（正社員・その他・基幹的な職種）
+      en: Worker category covered by the ratio of female workers (正社員 (regular employees), その他 (other), 基幹的な職種 (core job types))
   - name: female_ratio
-    title: 労働者に占める女性労働者の割合
+    title:
+      ja: 労働者に占める女性労働者の割合
+      en: Percentage of female workers among all workers
     description: ％
   - name: female_managers
-    title: 女性管理職人数
+    title:
+      ja: 女性管理職人数
+      en: Number of female managers
   - name: total_managers
-    title: 管理職全体人数（男女計）
+    title:
+      ja: 管理職全体人数（男女計）
+      en: Total number of managers (male and female)
   - name: female_manager_ratio
-    title: 女性管理職比率
-    description: 女性管理職比率（%）。管理職が 0 人の法人は空
+    title:
+      ja: 女性管理職比率
+      en: Percentage of female managers
+    description:
+      ja: 女性管理職比率（%）。管理職が 0 人の法人は空
+      en: Ratio of women in management positions (%). Empty for corporations with 0 managers
   - name: female_officers
-    title: 女性役員人数
+    title:
+      ja: 女性役員人数
+      en: Number of female officers
   - name: total_officers
-    title: 役員全体人数（男女計）
+    title:
+      ja: 役員全体人数（男女計）
+      en: Total number of officers (male and female)
   - name: female_officer_ratio
-    title: 女性役員比率
-    description: 女性役員比率（%）。役員が 0 人の法人は空
+    title:
+      ja: 女性役員比率
+      en: Percentage of female officers
+    description:
+      ja: 女性役員比率（%）。役員が 0 人の法人は空
+      en: Ratio of women among officers (%). Empty for corporations with 0 officers
   - name: childcare_leave_eligible_male
-    title: 育児休業対象者数（男性）
+    title:
+      ja: 育児休業対象者数（男性）
+      en: Number of employees eligible for childcare leave (male)
   - name: childcare_leave_taken_male
-    title: 育児休業取得者数（男性）
+    title:
+      ja: 育児休業取得者数（男性）
+      en: Number of employees who took childcare leave (male)
   - name: childcare_leave_ratio_male
-    title: 育児休業取得率（男性）
-    description: 男性の育児休業取得率（%）。100% を超える行がある
+    title:
+      ja: 育児休業取得率（男性）
+      en: Childcare leave uptake rate (male)
+    description:
+      ja: 男性の育児休業取得率（%）。100% を超える行がある
+      en: Childcare leave uptake rate of men (%). Some rows exceed 100%
   - name: childcare_leave_eligible_female
-    title: 育児休業対象者数（女性）
+    title:
+      ja: 育児休業対象者数（女性）
+      en: Number of employees eligible for childcare leave (female)
   - name: childcare_leave_taken_female
-    title: 育児休業取得者数（女性）
+    title:
+      ja: 育児休業取得者数（女性）
+      en: Number of employees who took childcare leave (female)
   - name: childcare_leave_ratio_female
-    title: 育児休業取得率（女性）
-    description: 女性の育児休業取得率（%）。100% を超える行がある
+    title:
+      ja: 育児休業取得率（女性）
+      en: Childcare leave uptake rate (female)
+    description:
+      ja: 女性の育児休業取得率（%）。100% を超える行がある
+      en: Childcare leave uptake rate of women (%). Some rows exceed 100%
