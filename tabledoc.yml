@@ -14,17 +14,30 @@ description:
     Source: gBizINFO (METI). Redistributed with attribution under the gBizINFO Terms of Use. The timeliness, accuracy, and completeness of the data are not guaranteed.
 image: cover.png
 topics:
-  - 法人
-  - 企業活動
-  - 補助金
-  - 調達
-  - 財務
-  - 表彰
-  - 届出認定
-  - 特許
-  - 職場環境
-  - 女性活躍
-  - 経済産業省
+  ja:
+    - 法人
+    - 企業活動
+    - 補助金
+    - 調達
+    - 財務
+    - 表彰
+    - 届出認定
+    - 特許
+    - 職場環境
+    - 女性活躍
+    - 経済産業省
+  en:
+    - corporations
+    - business activity
+    - subsidies
+    - procurement
+    - corporate finance
+    - commendations
+    - notifications and certifications
+    - patents
+    - workplace information
+    - women's participation
+    - Ministry of Economy, Trade and Industry
 synonyms:
   - gBizINFO
   - Gビズインフォ
