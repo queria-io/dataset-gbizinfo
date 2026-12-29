@@ -1,0 +1,53 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: corporate_activities.procurements
+title:
+  ja: 調達(受注)実績
+  en: Government procurement award records
+description:
+  ja: 'gBizINFO の国の調達（受注）の実績です。1 行が 1 件の受注です。
+
+
+    - 法人番号（`legal_entity_number`）で houjin_bangou と結合できます'
+  en: 'Records of contracts awarded by the national government, from gBizINFO. Each
+    row is one awarded contract.
+
+
+    - Join to houjin_bangou by corporate number (`legal_entity_number`).'
+sources:
+- info
+columns:
+- name: legal_entity_number
+  title:
+    ja: 法人番号
+    en: Corporate number
+  description:
+    ja: 13 桁。国税庁法人番号（houjin_bangou）と結合できる
+    en: 13 digits. Can be joined with the National Tax Agency corporate numbers (houjin_bangou)
+  entity: jp.legal_entity
+- name: name
+  title:
+    ja: 商号または名称
+    en: Trade name or name
+- name: title
+  title:
+    ja: 件名
+    en: Subject
+- name: award_price
+  title:
+    ja: 落札価格
+    en: Award price
+  description:
+    ja: 円
+    en: yen
+- name: org_name
+  title:
+    ja: 発注組織名
+    en: Ordering organization name
+- name: note
+  title:
+    ja: 備考
+    en: Remarks
+- name: order_date
+  title:
+    ja: 受注日
+    en: Order date
