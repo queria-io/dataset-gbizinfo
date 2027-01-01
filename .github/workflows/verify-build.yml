@@ -1,0 +1,10 @@
+name: Verify build
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: queria-io/dataset-shared/.github/workflows/verify-build.yml@32ecfa78dcea02a0ccad0cd592e1a6358a53a659
